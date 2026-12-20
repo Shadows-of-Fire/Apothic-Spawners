@@ -5,8 +5,10 @@
     "refmap": "apothic_spawners.refmap.json",
     "mixins": [
         "BlocksMixin",
+        "IronGolemMixin",
         "ItemsMixin",
-        "ItemStackMixin"
+        "ItemStackMixin",
+        "OcelotMixin"
     ],
     "client": [
 
