@@ -402,6 +402,11 @@ public class ApothSpawnerTile extends SpawnerBlockEntity {
                                 if (this.getStatValue(SpawnerStats.ECHOING) > 0) {
                                     selfOrPassenger.getPersistentData().putInt(SpawnerStats.ECHOING.getId().toString(), this.getStatValue(SpawnerStats.ECHOING));
                                 }
+
+                                // Some mobs hide spawn conditions inside of their obstruction check, and need to be told to skip them.
+                                if (this.getStatValue(SpawnerStats.IGNORE_CONDITIONS) && selfOrPassenger instanceof SpawnConditionBypass bypass) {
+                                    bypass.apoth_setIgnoresSpawnConditions(true);
+                                }
                             });
 
                             entity.moveTo(entity.getX(), entity.getY(), entity.getZ(), rand.nextFloat() * 360.0F, 0.0F);
