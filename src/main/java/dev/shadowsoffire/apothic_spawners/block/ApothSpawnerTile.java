@@ -420,6 +420,9 @@ public class ApothSpawnerTile extends SpawnerBlockEntity {
                                 // The local flag1 is the conditions under which the spawner will normally call Mob#finalizeSpawn.
                                 net.neoforged.neoforge.event.EventHooks.finalizeMobSpawnSpawner(mob, useLiar ? liar : level, level.getCurrentDifficultyAt(entity.blockPosition()), MobSpawnType.SPAWNER, null, this, shouldFinalize);
 
+                                // Finalization may reset the mob's health or add new passengers, so the initial health has to be enforced again.
+                                this.capInitialHealth(entity);
+
                                 spawnData.getEquipment().ifPresent(mob::equip);
                             }
 
@@ -455,6 +458,22 @@ public class ApothSpawnerTile extends SpawnerBlockEntity {
                         || mob.checkSpawnRules(level, MobSpawnType.SPAWNER));
             }
             return event.getResult() == PositionCheck.Result.SUCCEED;
+        }
+
+        /**
+         * Caps the health of the entity and its passengers at the spawner's {@link SpawnerStats#INITIAL_HEALTH}, as a percentage of max health.
+         * <p>
+         * Entities that are already at or below that threshold are left untouched, so this is safe to call after the initial reduction.
+         */
+        private void capInitialHealth(Entity entity) {
+            float initialHealth = this.getStatValue(SpawnerStats.INITIAL_HEALTH);
+            if (initialHealth != 1) {
+                entity.getSelfAndPassengers().forEach(selfOrPassenger -> {
+                    if (selfOrPassenger instanceof LivingEntity living) {
+                        living.setHealth(Math.min(living.getHealth(), living.getMaxHealth() * initialHealth));
+                    }
+                });
+            }
         }
 
         /**
