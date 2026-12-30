@@ -1,3 +1,12 @@
+## 1.4.1
+* Added a mixin to make Iron Golems and Ocelots properly respect Ignore Conditions.
+  * Vanilla checks spawn conditions for these mobs in the inappropriate place, so the usual path didn't apply.
+* Fixed the Initial Health modifier not applying to mobs that reset their HP during `finalizeSpawn` (e.g., Slimes).
+* Tenwoc: Updated Ukranian translation.
+* PODOB: Added Korean translation.
+* PrincessStellar: Updated Brazilian translation.
+* Quarkrus: Updated Russian translation.
+
 ## 1.4.0
 * Backported the following changes from 2.0.0 (Minecraft 26.1.2)
   * Mob Spawners that are hit with an explosion will cause a cascade explosion.
