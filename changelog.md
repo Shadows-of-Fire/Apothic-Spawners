@@ -1,3 +1,8 @@
+## 2.0.2
+* Added a mixin to make Iron Golems and Ocelots properly respect Ignore Conditions.
+  * Vanilla checks spawn conditions for these mobs in the inappropriate place, so the usual path didn't apply.
+* Fixed the Initial Health modifier not applying to mobs that reset their HP during `finalizeSpawn` (e.g., Slimes).
+
 ## 2.0.1
 * Fixed a crash with Neoforge 26.1.2.84+
 * Updated the default Youthful modifier to use Golden Dandelions
